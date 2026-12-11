@@ -450,58 +450,14 @@ section[id] { scroll-margin-top: 84px; }
   overflow: hidden;
   background: #0e1822;
 }
-.release-art > img:not(.sleeve-mark) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-.release:hover .release-art > img:not(.sleeve-mark) { transform: scale(1.03); }
+.release-art > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
+.release:hover .release-art > img { transform: scale(1.03); }
 .release-meta { padding-top: 18px; }
 .release-info {
   margin-top: 8px;
   font-size: 12px;
   letter-spacing: 0.06em;
   color: #9aa3ab;
-}
-
-.sleeve {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(18px, 2vw, 26px);
-  border: 1px solid rgba(200, 161, 90, 0.22);
-  background:
-    radial-gradient(120% 90% at 80% 10%, rgba(200, 161, 90, 0.14), transparent 60%),
-    linear-gradient(155deg, #1d2c3d 0%, #0f1720 100%);
-}
-.release-art > .sleeve-mark {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  width: 30px;
-  height: 30px;
-  opacity: 0.5;
-}
-.sleeve-title {
-  font-family: var(--serif);
-  font-size: clamp(24px, 2.4vw, 34px);
-  line-height: 1.06;
-  color: var(--paper);
-  margin-block: auto;
-}
-.sleeve-label {
-  font-size: 8.5px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(200, 161, 90, 0.85);
-}
-.sleeve-sub {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #94a0ab;
-}
-.sleeve-brass {
-  background:
-    radial-gradient(120% 90% at 20% 90%, rgba(200, 161, 90, 0.22), transparent 62%),
-    linear-gradient(155deg, #2a2418 0%, #12100c 100%);
 }
 
 .feature {
