@@ -7,35 +7,6 @@
   var menuBtn = document.getElementById("menuBtn");
   var body = document.body;
 
-  /* ---------- language ---------- */
-  var STORE = "aplusb-lang";
-
-  function applyLang(lang) {
-    var isEN = lang === "en";
-    root.setAttribute("data-lang", isEN ? "en" : "ko");
-    root.setAttribute("lang", isEN ? "en" : "ko");
-    document.title = isEN
-      ? "AplusB — Design · Music · Visual"
-      : "AplusB — 디자인 · 음악 · 비주얼";
-    Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (btn) {
-      var on = btn.getAttribute("data-set-lang") === (isEN ? "en" : "ko");
-      btn.classList.toggle("is-active", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    try { localStorage.setItem(STORE, isEN ? "en" : "ko"); } catch (e) {}
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (btn) {
-    btn.addEventListener("click", function () {
-      applyLang(btn.getAttribute("data-set-lang"));
-    });
-  });
-
-  try {
-    var saved = localStorage.getItem(STORE);
-    if (saved === "en" || saved === "ko") applyLang(saved);
-  } catch (e) {}
-
   /* ---------- header on scroll ---------- */
   var lastY = window.pageYOffset;
   function onScroll() {

@@ -17,49 +17,6 @@
   font-style: italic;
   font-display: swap;
 }
-@font-face {
-  font-family: "Nanum Myeongjo";
-  src: url("assets/fonts/nanummyeongjo-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Nanum Myeongjo";
-  src: url("assets/fonts/nanummyeongjo-700.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Nanum Myeongjo";
-  src: url("assets/fonts/nanummyeongjo-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Noto Serif KR";
-  src: url("assets/fonts/notoserifkr-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Noto Serif KR";
-  src: url("assets/fonts/notoserifkr-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Noto Serif KR";
-  src: url("assets/fonts/notoserifkr-500.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --paper: #f7f4ee;
   --paper-2: #efeae1;
@@ -73,7 +30,7 @@
   --night-2: #14202c;
   --asphalt: #5c6064;
 
-  --serif: "Playfair Display", "Nanum Myeongjo", "Noto Serif KR", serif;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
 
@@ -122,10 +79,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   outline: 2px solid var(--brass);
   outline-offset: 3px;
 }
-
-/* ---------- i18n ---------- */
-html[data-lang="ko"] .en { display: none !important; }
-html[data-lang="en"] .ko { display: none !important; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -318,17 +271,6 @@ html[data-lang="en"] .ko { display: none !important; }
   border-color: var(--brass-deep);
   color: var(--brass-deep);
 }
-.lang {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  opacity: 0.7;
-}
-.lang-btn { padding: 4px 2px; font-size: 11px; letter-spacing: 0.1em; opacity: 0.6; }
-.lang-btn.is-active { opacity: 1; border-bottom: 1px solid currentColor; }
-
 .menu-btn { display: none; width: 34px; height: 34px; position: relative; }
 .menu-bars { position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; }
 .menu-bars i { display: block; width: 22px; height: 1px; background: currentColor; transition: transform 0.3s, opacity 0.3s; }
@@ -467,7 +409,7 @@ section[id] { scroll-margin-top: 84px; }
 }
 .pillar { display: block; }
 .pillar-media {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: #e6e1d8;
 }
@@ -874,4 +816,27 @@ section[id] { scroll-margin-top: 84px; }
   .vinyl { background: #000 url("assets/img/hero-poster.jpg") center / cover no-repeat; }
   .scroll-cue i { animation: none; }
   * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---------- print (PDF preview) ---------- */
+@media print {
+  @page { margin: 14mm; }
+  .site-header, .menu-btn, .header-tools, .hero-foot, .skip { display: none !important; }
+  .hero { min-height: 0; padding: 8mm 0 6mm; }
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 10mm; }
+  .hero-figure { width: 70mm; }
+  .statement, .pillars, .music, .design, .visual, .studio, .contact {
+    padding: 12mm 0 !important;
+  }
+  .section-head { margin-bottom: 8mm; }
+  .pillar-grid, .release-grid, .visual-grid, .proof, .design-grid { gap: 6mm; }
+  .pillar-media { aspect-ratio: 4 / 5; }
+  .feature { margin-top: 8mm; padding-top: 6mm; }
+  .licensing, .process, .proof { margin-top: 8mm; }
+  img, figure, .pillar, .release, .vcard, .service { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+  .vinyl { mask-image: none; -webkit-mask-image: none; }
+  a { text-decoration: none; }
+  body { background: #fff; }
 }
