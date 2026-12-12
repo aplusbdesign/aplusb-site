@@ -84,21 +84,16 @@
       </div>
 
       <figure class="hero-figure reveal">
-        <div class="vinyl">
-          <video class="vinyl-video" poster="assets/img/hero-poster.jpg" muted loop playsinline preload="metadata" aria-label="A vinyl record turning on a turntable">
-            <source src="assets/video/vinyl-loop.mp4" type="video/mp4">
-          </video>
-          <noscript><img src="assets/img/hero-poster.jpg" alt="A vinyl record turning on a turntable"></noscript>
+        <div id="sound-player-wrap" style="width:100%;aspect-ratio:16/9;min-height:200px;background:#111;position:relative">
+          <div id="sound-player" style="position:absolute;inset:0;width:100%;height:100%"></div>
+          <noscript><a href="https://youtu.be/mEDtBcY4-_E">Watch on YouTube</a></noscript>
         </div>
         <figcaption>
           <span class="cap-rule" aria-hidden="true"></span>
-          <span class="cap-text"><a href="https://youtu.be/mEDtBcY4-_E?si=Ykwm8d4JpAJI2ldl" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Let&rsquo;s Art Vol. 01</a> &mdash; 33&#8531; RPM · 12s / turn</span>
+          <span class="cap-text"><a href="https://youtu.be/mEDtBcY4-_E?si=Ykwm8d4JpAJI2ldl" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Let&rsquo;s Art Vol. 01</a> &mdash; Original Soundtrack</span>
           <button type="button" id="sound-toggle" aria-pressed="false" style="background:transparent;color:inherit;border:1px solid currentColor;border-radius:20px;padding:.35rem .75rem;cursor:pointer;font:inherit">Play music</button>
         </figcaption>
-        <div id="sound-player-wrap" style="margin-top:12px;width:200px;max-width:100%;margin-left:auto;margin-right:auto">
-          <div id="sound-player"></div>
-          <p id="sound-status" aria-live="polite" style="font-size:.75rem"></p>
-        </div>
+        <p id="sound-status" aria-live="polite" style="font-size:.75rem"></p>
 
       </figure>
     </div>
@@ -435,15 +430,13 @@
 (function(){
   var player, ready=false, playing=false;
   var button=document.getElementById('sound-toggle'), status=document.getElementById('sound-status');
-  var vinyl=document.querySelector('.vinyl-video');
-  if(vinyl)vinyl.pause();
-  function update(active){playing=active;button.textContent=active?'Pause music':'Play music';button.setAttribute('aria-pressed',String(active));if(vinyl){if(active){var p=vinyl.play();if(p)p.catch(function(){});}else{vinyl.pause();}}}
+  function update(active){playing=active;button.textContent=active?'Pause music':'Play music';button.setAttribute('aria-pressed',String(active));}
   button.addEventListener('click',function(){
     if(!ready){status.textContent='Player loading. Please try again shortly.';return;}
     if(playing){player.pauseVideo();}else{player.unMute();player.playVideo();}
   });
   window.onYouTubeIframeAPIReady=function(){
-    player=new YT.Player('sound-player',{width:'200',height:'200',videoId:'mEDtBcY4-_E',playerVars:{autoplay:1,playsinline:1,controls:1,rel:0,origin:location.origin},events:{
+    player=new YT.Player('sound-player',{width:'100%',height:'100%',videoId:'mEDtBcY4-_E',playerVars:{autoplay:1,playsinline:1,controls:1,rel:0,origin:location.origin},events:{
       onReady:function(e){ready=true;e.target.playVideo();},
       onStateChange:function(e){update(e.data===YT.PlayerState.PLAYING);if(playing)status.textContent='';},
       onAutoplayBlocked:function(){update(false);status.textContent='Tap Play music to listen.';},
