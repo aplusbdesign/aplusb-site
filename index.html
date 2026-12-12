@@ -85,7 +85,7 @@
 
       <figure class="hero-figure reveal">
         <div class="vinyl">
-          <video class="vinyl-video" poster="assets/img/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A vinyl record turning on a turntable">
+          <video class="vinyl-video" poster="assets/img/hero-poster.jpg" muted loop playsinline preload="metadata" aria-label="A vinyl record turning on a turntable">
             <source src="assets/video/vinyl-loop.mp4" type="video/mp4">
           </video>
           <noscript><img src="assets/img/hero-poster.jpg" alt="A vinyl record turning on a turntable"></noscript>
@@ -435,7 +435,9 @@
 (function(){
   var player, ready=false, playing=false;
   var button=document.getElementById('sound-toggle'), status=document.getElementById('sound-status');
-  function update(active){playing=active;button.textContent=active?'Pause music':'Play music';button.setAttribute('aria-pressed',String(active));}
+  var vinyl=document.querySelector('.vinyl-video');
+  if(vinyl)vinyl.pause();
+  function update(active){playing=active;button.textContent=active?'Pause music':'Play music';button.setAttribute('aria-pressed',String(active));if(vinyl){if(active){var p=vinyl.play();if(p)p.catch(function(){});}else{vinyl.pause();}}}
   button.addEventListener('click',function(){
     if(!ready){status.textContent='Player loading. Please try again shortly.';return;}
     if(playing){player.pauseVideo();}else{player.unMute();player.playVideo();}
