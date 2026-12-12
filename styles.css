@@ -513,6 +513,7 @@ section[id] { scroll-margin-top: 84px; }
   border-top: 1px solid rgba(17, 17, 17, 0.12);
   border-bottom: 1px solid rgba(17, 17, 17, 0.12);
 }
+.philosophy-grid { grid-template-columns: repeat(3, 1fr); }
 .service {
   background: var(--paper);
   padding: clamp(26px, 3vw, 40px) clamp(22px, 3vw, 40px) clamp(30px, 3.4vw, 44px) 0;
@@ -742,7 +743,7 @@ section[id] { scroll-margin-top: 84px; }
 
   .pillar-grid { grid-template-columns: 1fr; gap: 40px; }
   .release-grid { grid-template-columns: 1fr; gap: 34px; }
-  .design-grid { grid-template-columns: 1fr; }
+  .design-grid, .philosophy-grid { grid-template-columns: 1fr; }
   .process { grid-template-columns: 1fr; }
   .proof { grid-template-columns: 1fr; gap: 22px; }
   .visual-grid { grid-template-columns: 1fr; }
