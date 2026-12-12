@@ -92,8 +92,14 @@
         </div>
         <figcaption>
           <span class="cap-rule" aria-hidden="true"></span>
-          <span class="cap-text">Let&rsquo;s Art Vol. 01 &mdash; 33&#8531; RPM · 12s / turn</span>
+          <span class="cap-text"><a href="https://youtu.be/mEDtBcY4-_E?si=Ykwm8d4JpAJI2ldl" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Let&rsquo;s Art Vol. 01</a> &mdash; 33&#8531; RPM · 12s / turn</span>
+          <button type="button" id="sound-toggle" aria-pressed="false" style="background:transparent;color:inherit;border:1px solid currentColor;border-radius:20px;padding:.35rem .75rem;cursor:pointer;font:inherit">Play music</button>
         </figcaption>
+        <div id="sound-player-wrap" style="margin-top:12px;width:100%;max-width:360px">
+          <div id="sound-player"></div>
+          <p id="sound-status" aria-live="polite" style="font-size:.75rem"></p>
+        </div>
+
       </figure>
     </div>
     <div class="hero-foot wrap">
@@ -425,5 +431,25 @@
 </footer>
 
 <script src="script.js" defer></script>
+<script>
+(function(){
+  var player, ready=false, playing=false;
+  var button=document.getElementById('sound-toggle'), status=document.getElementById('sound-status');
+  function update(active){playing=active;button.textContent=active?'Pause music':'Play music';button.setAttribute('aria-pressed',String(active));}
+  button.addEventListener('click',function(){
+    if(!ready){status.textContent='Player loading. Please try again shortly.';return;}
+    if(playing){player.pauseVideo();}else{player.unMute();player.playVideo();}
+  });
+  window.onYouTubeIframeAPIReady=function(){
+    player=new YT.Player('sound-player',{width:'100%',height:'203',videoId:'mEDtBcY4-_E',playerVars:{autoplay:1,playsinline:1,controls:1,rel:0,origin:location.origin},events:{
+      onReady:function(e){ready=true;e.target.playVideo();},
+      onStateChange:function(e){update(e.data===YT.PlayerState.PLAYING);if(playing)status.textContent='';},
+      onAutoplayBlocked:function(){update(false);status.textContent='Tap Play music to listen.';},
+      onError:function(){update(false);status.textContent='Playback unavailable here. Open Let’s Art Vol. 01 on YouTube.';}
+    }});
+  };
+  var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';tag.async=true;document.head.appendChild(tag);
+})();
+</script>
 </body>
 </html>
